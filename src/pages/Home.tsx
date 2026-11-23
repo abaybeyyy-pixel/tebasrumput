@@ -51,6 +51,8 @@ import React, { useState, useEffect } from "react";
 import { JAKARTA_CITIES, PALEMBANG_CITIES, INDONESIA_DISTRICTS, INDONESIA_REGIONS, INDONESIA_CITIES } from "../data/regions";
 import { Link } from "react-router-dom";
 
+const JAKARTA_MAPS_URL = "https://maps.app.goo.gl/MmspQ5pNWGJ8cDQR8";
+
 const fadeIn = {
   initial: { opacity: 0, y: 20 },
   animate: { opacity: 1, y: 0 },
@@ -287,7 +289,7 @@ Mohon untuk dapat diterbitkan Surat Penawaran Resmi dari PT TEBAS RUMPUT SAPUTRA
                   "url": "https://tebasrumput.com",
                   "telephone": "+6289502470657",
                   "sameAs": [
-                    "https://www.google.com/maps/place/JASA+POTONG+RUMPUT%2FPOHON%2FTAMAN+MODERN+wA/@-6.2434075,106.9153304,17z",
+                    JAKARTA_MAPS_URL,
                     "https://maps.app.goo.gl/4jp2QyRRtoGmB9Eo9"
                   ]
                 },
@@ -300,7 +302,7 @@ Mohon untuk dapat diterbitkan Surat Penawaran Resmi dari PT TEBAS RUMPUT SAPUTRA
                   "url": "https://tebasrumput.com",
                   "telephone": "+6289502470657",
                   "priceRange": "Rp",
-                  "hasMap": "https://www.google.com/maps/place/JASA+POTONG+RUMPUT%2FPOHON%2FTAMAN+MODERN+wA/@-6.2434075,106.9153304,17z",
+                  "hasMap": JAKARTA_MAPS_URL,
                   "address": {
                     "@type": "PostalAddress",
                     "streetAddress": "Jl. Dua Sembilan No.12, RT.7/RW.7, Duren Sawit",
@@ -1140,7 +1142,7 @@ Mohon untuk dapat diterbitkan Surat Penawaran Resmi dari PT TEBAS RUMPUT SAPUTRA
                     <a
                       href={
                         selectedMapCity === "jakarta"
-                          ? "https://www.google.com/maps/place/JASA+POTONG+RUMPUT%2FPOHON%2FTAMAN+MODERN+wA/@-6.2434075,106.9153304,17z"
+                          ? JAKARTA_MAPS_URL
                           : "https://maps.app.goo.gl/4jp2QyRRtoGmB9Eo9"
                       }
                       target="_blank"
@@ -1170,7 +1172,7 @@ Mohon untuk dapat diterbitkan Surat Penawaran Resmi dari PT TEBAS RUMPUT SAPUTRA
                       Kantor Pusat (HQ)
                     </span>
                     <a
-                      href="https://www.google.com/maps/place/JASA+POTONG+RUMPUT%2FPOHON%2FTAMAN+MODERN+wA/@-6.2434075,106.9153304,17z"
+                      href={JAKARTA_MAPS_URL}
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={(e) => e.stopPropagation()}
@@ -1518,7 +1520,7 @@ Mohon untuk dapat diterbitkan Surat Penawaran Resmi dari PT TEBAS RUMPUT SAPUTRA
             <ul className="space-y-4 text-slate-400 text-sm font-medium">
               <li className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-primary shrink-0 mt-0.5" />
-                <span><strong className="text-white">DKI Jakarta (HQ):</strong> Jl. Dua Sembilan No.12, Duren Sawit, Jakarta Timur 13440 (<a href="https://www.google.com/maps/place/JASA+POTONG+RUMPUT%2FPOHON%2FTAMAN+MODERN+wA/@-6.2434075,106.9153304,17z" target="_blank" rel="noopener noreferrer" className="text-green-400 hover:underline">Google Maps</a>)</span>
+                <span><strong className="text-white">DKI Jakarta (HQ):</strong> Jl. Dua Sembilan No.12, Duren Sawit, Jakarta Timur 13440 (<a href={JAKARTA_MAPS_URL} target="_blank" rel="noopener noreferrer" className="text-green-400 hover:underline">Google Maps</a>)</span>
               </li>
               <li className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
