@@ -182,6 +182,7 @@ Mohon untuk dapat diterbitkan Surat Penawaran Resmi dari PT TEBAS RUMPUT SAPUTRA
     service: "Potong Rumput"
   });
 
+  const [isContactOpen, setIsContactOpen] = useState(false);
   const [activeRegionTab, setActiveRegionTab] = useState<"jakarta" | "palembang">("jakarta");
   const [selectedJakartaCity, setSelectedJakartaCity] = useState<string>(JAKARTA_CITIES[0]);
 
@@ -1573,24 +1574,70 @@ Mohon untuk dapat diterbitkan Surat Penawaran Resmi dari PT TEBAS RUMPUT SAPUTRA
         </div>
       )}
 
-      {/* Floating Contact Buttons */}
-      <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-[90] flex items-center gap-2.5">
-        <a
-          href="tel:089502470657"
-          className="w-11 h-11 sm:w-12 sm:h-12 bg-slate-900 text-white rounded-full shadow-lg border border-slate-700 flex items-center justify-center hover:bg-slate-800 transition-colors"
-          title="Telepon Langsung"
-          aria-label="Telepon Langsung"
-        >
-          <PhoneCall className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-300" />
-        </a>
+      {/* Floating Hubungi Kami CTA */}
+      <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-[90] flex flex-col items-end gap-2">
+        {isContactOpen && (
+          <div className="w-64 bg-white rounded-2xl border border-slate-200 shadow-xl p-3.5 animate-smooth-in">
+            <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-slate-100">
+              <div>
+                <p className="text-xs font-extrabold text-slate-900">Hubungi Kami</p>
+                <p className="text-[11px] text-slate-500">Setiap hari, 06.00 – 21.00 WIB</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsContactOpen(false)}
+                className="p-1 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
+                aria-label="Tutup popup Hubungi Kami"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="space-y-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setIsContactOpen(false);
+                  handleBooking();
+                }}
+                className="w-full flex items-center gap-3 p-2.5 rounded-xl bg-[#f0f7f2] hover:bg-[#e6f4ea] text-slate-900 border border-[#cce8d4] transition-colors text-left cursor-pointer"
+              >
+                <span className="w-8 h-8 rounded-lg bg-primary text-white flex items-center justify-center shrink-0">
+                  <MessageCircle className="w-4 h-4" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-xs font-bold text-[#166534]">Chat WhatsApp</span>
+                  <span className="block text-[11px] text-slate-600">Konsultasi &amp; Booking</span>
+                </span>
+              </button>
+
+              <a
+                href="tel:089502470657"
+                onClick={() => setIsContactOpen(false)}
+                className="w-full flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-900 border border-slate-200 transition-colors text-left"
+              >
+                <span className="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center shrink-0">
+                  <PhoneCall className="w-4 h-4" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-xs font-bold text-slate-900">Telepon Langsung</span>
+                  <span className="block text-[11px] text-slate-600">0895 0247 0657</span>
+                </span>
+              </a>
+            </div>
+          </div>
+        )}
 
         <button
-          onClick={() => handleBooking()}
-          className="h-11 sm:h-12 px-4 sm:px-5 bg-primary hover:bg-primary-dark text-white rounded-full shadow-lg flex items-center gap-2 transition-colors text-xs font-bold cursor-pointer"
-          title="Chat WhatsApp"
+          type="button"
+          onClick={() => setIsContactOpen((prev) => !prev)}
+          className="h-11 sm:h-12 pl-3.5 pr-4 bg-primary hover:bg-primary-dark text-white rounded-full shadow-lg flex items-center gap-2 transition-colors text-xs font-bold cursor-pointer"
+          title="Hubungi Kami"
+          aria-expanded={isContactOpen}
+          aria-label="Hubungi Kami"
         >
-          <MessageCircle className="w-4 h-4 sm:w-5 sm:h-5" />
-          <span className="hidden sm:inline">Chat WhatsApp</span>
+          {isContactOpen ? <X className="w-4 h-4 sm:w-5 sm:h-5" /> : <MessageCircle className="w-4 h-4 sm:w-5 sm:h-5" />}
+          <span>Hubungi Kami</span>
         </button>
       </div>
 
