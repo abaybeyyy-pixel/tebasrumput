@@ -168,6 +168,25 @@ Mohon untuk dapat diterbitkan Surat Penawaran Resmi dari PT TEBAS RUMPUT SAPUTRA
     setCalcImageIndex(0);
   }, [calcCategory]);
 
+  useEffect(() => {
+    const hasOverlay = Boolean(activeModal || activeBlog || activeImage);
+    document.body.style.overflow = hasOverlay ? "hidden" : "";
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setActiveModal(null);
+        setActiveBlog(null);
+        setActiveImage(null);
+        setIsContactOpen(false);
+        setIsMenuOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [activeModal, activeBlog, activeImage]);
+
   const categoryDetails = {
     sedang: { title: "Rumput Sedang", price: 2000, desc: "Tinggi ≤40 cm. Tidak ada semak. Mesin bekerja 1x lintasan.", images: ["/images/rumput sedang 1.jpg", "/images/rumput sedang 2.jpg", "/images/rumput sedang 3.jpg"] },
     tinggi: { title: "Rumput Tinggi", price: 3000, desc: "Tinggi 40–100 cm. Banyak alang-alang/gulma. Memerlukan beberapa lintasan.", images: ["/images/rumput tinggi 1.jpg", "/images/rumput tinggi 2.jpg", "/images/rumput tinggi 3.jpg"] },
@@ -186,10 +205,26 @@ Mohon untuk dapat diterbitkan Surat Penawaran Resmi dari PT TEBAS RUMPUT SAPUTRA
   const [activeRegionTab, setActiveRegionTab] = useState<"jakarta" | "palembang">("jakarta");
   const [selectedJakartaCity, setSelectedJakartaCity] = useState<string>(JAKARTA_CITIES[0]);
 
+  const scrollToSection = (sectionId: string) => {
+    setIsMenuOpen(false);
+    const scrollNow = () => {
+      const target = document.getElementById(sectionId);
+      if (!target) return;
+      const navbarOffset = 80;
+      const top = target.getBoundingClientRect().top + window.scrollY - navbarOffset;
+      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+    };
+    window.requestAnimationFrame(scrollNow);
+  };
+
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, sectionId: string) => {
+    e.preventDefault();
+    scrollToSection(sectionId);
+  };
+
   const handleSelectArea = (province: string, region: string, city: string) => {
     setFormData(prev => ({ ...prev, province, region, city }));
-    const el = document.getElementById("hero-form");
-    if (el) el.scrollIntoView({ behavior: "smooth" });
+    scrollToSection("hero-form");
   };
 
   const getCitiesForProvince = (province: string) => {
@@ -206,11 +241,11 @@ Mohon untuk dapat diterbitkan Surat Penawaran Resmi dari PT TEBAS RUMPUT SAPUTRA
       message = `Halo tebasrumput.com, saya ${formData.name || "Pelanggan"} dari ${location} ingin memesan layanan ${formData.service}.`;
     }
 
-    window.open(`${WA_LINK}?text=${encodeURIComponent(message)}`, "_blank");
+    window.open(`${WA_LINK}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
   };
 
   return (
-    <div className="min-h-screen font-sans bg-white text-slate-900 selection:bg-primary/15 selection:text-primary overflow-x-hidden">
+    <div className="min-h-screen font-sans bg-white text-slate-900 selection:bg-primary/15 selection:text-primary overflow-x-clip">
       <Helmet>
         <title>Jasa Potong Rumput &amp; Tebang Pohon Jakarta &amp; Palembang Terdekat — PT Tebas Rumput Saputra</title>
         <meta name="description" content="Jasa potong rumput panggilan terdekat &amp; tebang pohon profesional di DKI Jakarta &amp; Kota Palembang mulai Rp1.000/m². Garansi bersih tuntas, peralatan modern &amp; berbadan hukum resmi PT TEBAS RUMPUT SAPUTRA." />
@@ -257,13 +292,13 @@ Mohon untuk dapat diterbitkan Surat Penawaran Resmi dari PT TEBAS RUMPUT SAPUTRA
 
           {/* Desktop Menu */}
           <div className="hidden md:flex items-center gap-6 lg:gap-7">
-            <a href="#layanan" className="text-sm font-semibold text-slate-600 hover:text-primary transition-colors">Layanan</a>
-            <a href="#kalkulator" className="text-sm font-semibold text-slate-600 hover:text-primary transition-colors">Estimasi</a>
-            <a href="#alur" className="text-sm font-semibold text-slate-600 hover:text-primary transition-colors">Alur</a>
-            <a href="#legalitas" className="text-sm font-semibold text-slate-600 hover:text-primary transition-colors">Legalitas</a>
-            <a href="#testimoni" className="text-sm font-semibold text-slate-600 hover:text-primary transition-colors">Testimoni</a>
-            <a href="#lokasi" className="text-sm font-semibold text-slate-600 hover:text-primary transition-colors">Lokasi</a>
-            <a href="#faq" className="text-sm font-semibold text-slate-600 hover:text-primary transition-colors">FAQ</a>
+            <a href="#layanan" onClick={(e) => handleNavClick(e, "layanan")} className="text-sm font-semibold text-slate-600 hover:text-primary transition-colors">Layanan</a>
+            <a href="#kalkulator" onClick={(e) => handleNavClick(e, "kalkulator")} className="text-sm font-semibold text-slate-600 hover:text-primary transition-colors">Estimasi</a>
+            <a href="#alur" onClick={(e) => handleNavClick(e, "alur")} className="text-sm font-semibold text-slate-600 hover:text-primary transition-colors">Alur</a>
+            <a href="#legalitas" onClick={(e) => handleNavClick(e, "legalitas")} className="text-sm font-semibold text-slate-600 hover:text-primary transition-colors">Legalitas</a>
+            <a href="#testimoni" onClick={(e) => handleNavClick(e, "testimoni")} className="text-sm font-semibold text-slate-600 hover:text-primary transition-colors">Testimoni</a>
+            <a href="#lokasi" onClick={(e) => handleNavClick(e, "lokasi")} className="text-sm font-semibold text-slate-600 hover:text-primary transition-colors">Lokasi</a>
+            <a href="#faq" onClick={(e) => handleNavClick(e, "faq")} className="text-sm font-semibold text-slate-600 hover:text-primary transition-colors">FAQ</a>
             <button onClick={() => handleBooking()} className="btn-primary text-sm py-2.5 px-5 flex items-center gap-2 cursor-pointer">
               <MessageCircle className="w-4 h-4" /> Booking
             </button>
@@ -278,15 +313,15 @@ Mohon untuk dapat diterbitkan Surat Penawaran Resmi dari PT TEBAS RUMPUT SAPUTRA
         {/* Mobile Menu */}
         {isMenuOpen && (
           <div className="md:hidden bg-white border-b border-slate-200 px-6 py-5 flex flex-col gap-3 max-h-[calc(100dvh-4.5rem)] overflow-y-auto animate-smooth-in">
-            <a href="#layanan" onClick={() => setIsMenuOpen(false)} className="text-base font-semibold text-slate-800 py-1">Layanan</a>
-            <a href="#kalkulator" onClick={() => setIsMenuOpen(false)} className="text-base font-semibold text-slate-800 py-1">Estimasi</a>
-            <a href="#alur" onClick={() => setIsMenuOpen(false)} className="text-base font-semibold text-slate-800 py-1">Alur</a>
-            <a href="#keunggulan" onClick={() => setIsMenuOpen(false)} className="text-base font-semibold text-slate-800 py-1">Keunggulan</a>
-            <a href="#legalitas" onClick={() => setIsMenuOpen(false)} className="text-base font-semibold text-slate-800 py-1">Legalitas</a>
-            <a href="#testimoni" onClick={() => setIsMenuOpen(false)} className="text-base font-semibold text-slate-800 py-1">Testimoni</a>
-            <a href="#lokasi" onClick={() => setIsMenuOpen(false)} className="text-base font-semibold text-slate-800 py-1">Lokasi</a>
-            <a href="#artikel" onClick={() => setIsMenuOpen(false)} className="text-base font-semibold text-slate-800 py-1">Artikel</a>
-            <a href="#faq" onClick={() => setIsMenuOpen(false)} className="text-base font-semibold text-slate-800 py-1">FAQ</a>
+            <a href="#layanan" onClick={(e) => handleNavClick(e, "layanan")} className="text-base font-semibold text-slate-800 py-1">Layanan</a>
+            <a href="#kalkulator" onClick={(e) => handleNavClick(e, "kalkulator")} className="text-base font-semibold text-slate-800 py-1">Estimasi</a>
+            <a href="#alur" onClick={(e) => handleNavClick(e, "alur")} className="text-base font-semibold text-slate-800 py-1">Alur</a>
+            <a href="#keunggulan" onClick={(e) => handleNavClick(e, "keunggulan")} className="text-base font-semibold text-slate-800 py-1">Keunggulan</a>
+            <a href="#legalitas" onClick={(e) => handleNavClick(e, "legalitas")} className="text-base font-semibold text-slate-800 py-1">Legalitas</a>
+            <a href="#testimoni" onClick={(e) => handleNavClick(e, "testimoni")} className="text-base font-semibold text-slate-800 py-1">Testimoni</a>
+            <a href="#lokasi" onClick={(e) => handleNavClick(e, "lokasi")} className="text-base font-semibold text-slate-800 py-1">Lokasi</a>
+            <a href="#artikel" onClick={(e) => handleNavClick(e, "artikel")} className="text-base font-semibold text-slate-800 py-1">Artikel</a>
+            <a href="#faq" onClick={(e) => handleNavClick(e, "faq")} className="text-base font-semibold text-slate-800 py-1">FAQ</a>
             <button onClick={() => { setIsMenuOpen(false); handleBooking(); }} className="btn-primary w-full mt-2 py-3 flex items-center justify-center gap-2 text-sm cursor-pointer">
               <MessageCircle className="w-4 h-4" /> Booking Sekarang
             </button>
@@ -469,7 +504,7 @@ Mohon untuk dapat diterbitkan Surat Penawaran Resmi dari PT TEBAS RUMPUT SAPUTRA
                 >
                   <MessageCircle className="w-4 h-4 text-white" /> Kirim Jadwal via WhatsApp
                 </button>
-                <p className="text-[11px] text-slate-500 text-center font-medium">Konsultasi gratis • Tanpa biaya pembatalan</p>
+                <p className="text-[11px] text-slate-500 text-center font-medium">Minimum charge panggilan Rp250.000 • Konsultasi gratis</p>
               </form>
             </div>
           </div>
@@ -551,8 +586,7 @@ Mohon untuk dapat diterbitkan Surat Penawaran Resmi dari PT TEBAS RUMPUT SAPUTRA
                 <button
                   onClick={() => {
                     setFormData(prev => ({ ...prev, service: item.title.includes("Tebang") ? "Tebang Pohon" : item.title.includes("Lahan") ? "Pembersihan Lahan Kosong" : "Potong Rumput" }));
-                    const el = document.getElementById("hero-form");
-                    if (el) el.scrollIntoView({ behavior: 'smooth' });
+                    scrollToSection("hero-form");
                   }}
                   className="w-full py-2.5 px-4 rounded-lg bg-slate-50 hover:bg-primary hover:text-white hover:border-primary text-slate-700 text-xs font-bold border border-slate-200 transition-colors flex items-center justify-center gap-1.5 cursor-pointer mt-auto"
                 >
@@ -690,14 +724,30 @@ Mohon untuk dapat diterbitkan Surat Penawaran Resmi dari PT TEBAS RUMPUT SAPUTRA
                 
                 <div className="p-6 flex flex-col flex-1 justify-between">
                   <div>
-                    {calcCategory === 'sedang' && (
-                      <div className="mb-5 pb-4 border-b border-white/10">
-                        <span className="text-slate-300 text-xs font-semibold block mb-1">Estimasi Tarif Dasar</span>
-                        <div className="text-2xl sm:text-3xl font-extrabold text-white">
-                          Mulai dari <span className="text-emerald-300">Rp1.000/m²</span>
+                    <div className="mb-5 pb-4 border-b border-white/10 space-y-3">
+                      {calcCategory === 'sedang' && (
+                        <div>
+                          <span className="text-slate-300 text-xs font-semibold block mb-1">Estimasi Tarif Dasar</span>
+                          <div className="text-2xl sm:text-3xl font-extrabold text-white">
+                            Mulai dari <span className="text-emerald-300">Rp1.000/m²</span>
+                          </div>
                         </div>
+                      )}
+
+                      <div className="p-3.5 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between gap-3">
+                        <div>
+                          <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-300 block">
+                            Minimum Charge Panggilan
+                          </span>
+                          <span className="text-[11px] text-slate-300 leading-snug block mt-0.5">
+                            Mencakup transport/BBM, mesin &amp; tenaga tim lapangan
+                          </span>
+                        </div>
+                        <span className="text-base sm:text-lg font-extrabold text-white shrink-0">
+                          Rp250.000
+                        </span>
                       </div>
-                    )}
+                    </div>
 
                     <div className="space-y-3 mb-6">
                       <p className="text-xs text-slate-200 flex items-start gap-2.5">
@@ -918,8 +968,71 @@ Mohon untuk dapat diterbitkan Surat Penawaran Resmi dari PT TEBAS RUMPUT SAPUTRA
           </div>
         </section>
 
+        {/* Google Reviews Marquee */}
+        <section id="testimoni" className="py-16 bg-slate-50 border-t border-slate-200/80 overflow-x-clip">
+          <div className="max-w-7xl mx-auto px-5 md:px-10 mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <p className="text-xs font-bold text-primary uppercase tracking-wider mb-1">Ulasan Google Maps</p>
+              <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">Apa Kata Pelanggan Kami?</h2>
+            </div>
+            <p className="text-xs font-semibold text-slate-500">Rating 4.9 / 5.0 berdasarkan ulasan pelanggan Google</p>
+          </div>
+          
+          <div className="space-y-4 relative overflow-x-clip">
+            <div className="hidden sm:block pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-slate-50 to-transparent z-10" />
+            <div className="hidden sm:block pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-slate-50 to-transparent z-10" />
+            {/* Marquee Row 1 */}
+            <div className="flex w-fit animate-marquee hover:[animation-play-state:paused] gap-4">
+              {[...googleReviewsRow1, ...googleReviewsRow1, ...googleReviewsRow1].map((t, i) => (
+                <div key={i} className="w-[250px] md:w-[290px] bg-white p-4 rounded-xl border border-slate-200 flex flex-col justify-between gap-3 shrink-0">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-0.5 text-amber-500">
+                      {[...Array(t.rating)].map((_, idx) => <Star key={idx} className="w-3.5 h-3.5 fill-current" />)}
+                    </div>
+                    <svg className="w-4 h-4" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+                  </div>
+                  <p className="text-slate-700 text-xs leading-relaxed line-clamp-3 font-medium">"{t.text}"</p>
+                  <div className="flex items-center gap-2.5 pt-2.5 border-t border-slate-200/80">
+                    <div className="w-7 h-7 rounded-full bg-[#e6f4ea] text-primary font-bold text-xs flex items-center justify-center shrink-0">
+                      {t.name[0]}
+                    </div>
+                    <div className="truncate">
+                      <h4 className="text-slate-900 font-bold text-xs truncate">{t.name}</h4>
+                      <p className="text-slate-400 text-[10px] truncate">{t.role}</p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Marquee Row 2 */}
+            <div className="flex w-fit animate-marquee-reverse hover:[animation-play-state:paused] gap-4">
+              {[...googleReviewsRow2, ...googleReviewsRow2, ...googleReviewsRow2].map((t, i) => (
+                <div key={i} className="w-[250px] md:w-[290px] bg-white p-4 rounded-xl border border-slate-200 flex flex-col justify-between gap-3 shrink-0">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-0.5 text-amber-500">
+                      {[...Array(t.rating)].map((_, idx) => <Star key={idx} className="w-3.5 h-3.5 fill-current" />)}
+                    </div>
+                    <svg className="w-4 h-4" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+                  </div>
+                  <p className="text-slate-700 text-xs leading-relaxed line-clamp-3 font-medium">"{t.text}"</p>
+                  <div className="flex items-center gap-2.5 pt-2.5 border-t border-slate-200/80">
+                    <div className="w-7 h-7 rounded-full bg-slate-900 text-white font-bold text-xs flex items-center justify-center shrink-0">
+                      {t.name[0]}
+                    </div>
+                    <div className="truncate">
+                      <h4 className="text-slate-900 font-bold text-xs truncate">{t.name}</h4>
+                      <p className="text-slate-400 text-[10px] truncate">{t.role}</p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* Lokasi Kantor Pusat Jakarta & Jangkauan Layanan */}
-        <section id="lokasi" className="section-padding bg-slate-50 border-t border-slate-200/80">
+        <section id="lokasi" className="section-padding bg-white border-t border-slate-200/80">
           <div className="max-w-7xl mx-auto">
             <div className="max-w-2xl mb-10 space-y-2">
               <p className="text-xs font-bold text-primary uppercase tracking-wider">Kantor Pusat &amp; Jangkauan</p>
@@ -933,7 +1046,7 @@ Mohon untuk dapat diterbitkan Surat Penawaran Resmi dari PT TEBAS RUMPUT SAPUTRA
 
             <div className="grid lg:grid-cols-12 gap-8 items-start">
               {/* Map Column */}
-              <div className="lg:col-span-7 bg-white p-3 sm:p-4 rounded-2xl border border-slate-200 shadow-sm">
+              <div className="lg:col-span-7 bg-slate-50 p-3 sm:p-4 rounded-2xl border border-slate-200 shadow-sm">
                 <div className="w-full h-[290px] sm:h-[360px] md:h-[420px] rounded-xl overflow-hidden relative border border-slate-200">
                   <iframe
                     src={JAKARTA_EMBED_URL}
@@ -970,7 +1083,7 @@ Mohon untuk dapat diterbitkan Surat Penawaran Resmi dari PT TEBAS RUMPUT SAPUTRA
 
               {/* Details Column */}
               <div className="lg:col-span-5 space-y-4">
-                <div className="p-6 rounded-2xl border border-slate-200 bg-white shadow-xs space-y-4">
+                <div className="p-6 rounded-2xl border border-slate-200 bg-slate-50 shadow-xs space-y-4">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[11px] font-bold px-2.5 py-1 rounded-md bg-[#e6f4ea] text-[#166534]">
                       Kantor Pusat (HQ)
@@ -993,7 +1106,7 @@ Mohon untuk dapat diterbitkan Surat Penawaran Resmi dari PT TEBAS RUMPUT SAPUTRA
                     </p>
                   </div>
 
-                  <div className="pt-3 border-t border-slate-100 grid grid-cols-2 gap-3 text-xs">
+                  <div className="pt-3 border-t border-slate-200/80 grid grid-cols-2 gap-3 text-xs">
                     <div>
                       <span className="text-slate-400 block">Jam Operasional</span>
                       <span className="font-bold text-slate-800">Setiap Hari, 06.00 – 21.00</span>
@@ -1005,8 +1118,8 @@ Mohon untuk dapat diterbitkan Surat Penawaran Resmi dari PT TEBAS RUMPUT SAPUTRA
                   </div>
                 </div>
 
-                <div className="p-5 rounded-2xl border border-slate-200 bg-white shadow-xs space-y-2">
-                  <span className="text-[11px] font-bold px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 inline-block">
+                <div className="p-5 rounded-2xl border border-slate-200 bg-slate-50 shadow-xs space-y-2">
+                  <span className="text-[11px] font-bold px-2.5 py-1 rounded-md bg-white border border-slate-200 text-slate-700 inline-block">
                     Layanan Panggilan Lapangan
                   </span>
                   <h4 className="text-sm font-bold text-slate-900 pt-1">Area Layanan Jakarta &amp; Palembang</h4>
@@ -1016,7 +1129,7 @@ Mohon untuk dapat diterbitkan Surat Penawaran Resmi dari PT TEBAS RUMPUT SAPUTRA
                 </div>
 
                 {/* Quick Contact & WA Action */}
-                <div className="p-5 bg-white rounded-2xl border border-slate-200 shadow-xs space-y-3">
+                <div className="p-5 bg-slate-50 rounded-2xl border border-slate-200 shadow-xs space-y-3">
                   <div className="flex items-center gap-2 text-slate-900 font-bold text-sm">
                     <PhoneCall className="w-4 h-4 text-primary" />
                     <span>Konfirmasi Lokasi &amp; Tarif Pengerjaan</span>
@@ -1048,71 +1161,8 @@ Mohon untuk dapat diterbitkan Surat Penawaran Resmi dari PT TEBAS RUMPUT SAPUTRA
           </div>
         </section>
 
-        {/* Google Reviews Marquee */}
-        <section id="testimoni" className="py-16 bg-white border-t border-slate-200/80 overflow-hidden">
-          <div className="max-w-7xl mx-auto px-5 md:px-10 mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-            <div>
-              <p className="text-xs font-bold text-primary uppercase tracking-wider mb-1">Ulasan Google Maps</p>
-              <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">Apa Kata Pelanggan Kami?</h2>
-            </div>
-            <p className="text-xs font-semibold text-slate-500">Rating 4.9 / 5.0 berdasarkan ulasan pelanggan Google</p>
-          </div>
-          
-          <div className="space-y-4 relative">
-            <div className="hidden sm:block pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-white to-transparent z-10" />
-            <div className="hidden sm:block pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-white to-transparent z-10" />
-            {/* Marquee Row 1 */}
-            <div className="flex w-fit animate-marquee hover:[animation-play-state:paused] gap-4">
-              {[...googleReviewsRow1, ...googleReviewsRow1, ...googleReviewsRow1].map((t, i) => (
-                <div key={i} className="w-[250px] md:w-[290px] bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-col justify-between gap-3 shrink-0">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-0.5 text-amber-500">
-                      {[...Array(t.rating)].map((_, idx) => <Star key={idx} className="w-3.5 h-3.5 fill-current" />)}
-                    </div>
-                    <svg className="w-4 h-4" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
-                  </div>
-                  <p className="text-slate-700 text-xs leading-relaxed line-clamp-3 font-medium">"{t.text}"</p>
-                  <div className="flex items-center gap-2.5 pt-2.5 border-t border-slate-200/80">
-                    <div className="w-7 h-7 rounded-full bg-[#e6f4ea] text-primary font-bold text-xs flex items-center justify-center shrink-0">
-                      {t.name[0]}
-                    </div>
-                    <div className="truncate">
-                      <h4 className="text-slate-900 font-bold text-xs truncate">{t.name}</h4>
-                      <p className="text-slate-400 text-[10px] truncate">{t.role}</p>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Marquee Row 2 */}
-            <div className="flex w-fit animate-marquee-reverse hover:[animation-play-state:paused] gap-4">
-              {[...googleReviewsRow2, ...googleReviewsRow2, ...googleReviewsRow2].map((t, i) => (
-                <div key={i} className="w-[250px] md:w-[290px] bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-col justify-between gap-3 shrink-0">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-0.5 text-amber-500">
-                      {[...Array(t.rating)].map((_, idx) => <Star key={idx} className="w-3.5 h-3.5 fill-current" />)}
-                    </div>
-                    <svg className="w-4 h-4" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
-                  </div>
-                  <p className="text-slate-700 text-xs leading-relaxed line-clamp-3 font-medium">"{t.text}"</p>
-                  <div className="flex items-center gap-2.5 pt-2.5 border-t border-slate-200/80">
-                    <div className="w-7 h-7 rounded-full bg-slate-900 text-white font-bold text-xs flex items-center justify-center shrink-0">
-                      {t.name[0]}
-                    </div>
-                    <div className="truncate">
-                      <h4 className="text-slate-900 font-bold text-xs truncate">{t.name}</h4>
-                      <p className="text-slate-400 text-[10px] truncate">{t.role}</p>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
         {/* SEO Regions Section (Jakarta & Palembang) */}
-        <section className="section-padding bg-slate-50 border-t border-slate-200/80">
+        <section id="wilayah" className="section-padding bg-slate-50 border-t border-slate-200/80">
           <div className="max-w-7xl mx-auto">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8">
               <div className="max-w-xl space-y-2">
@@ -1248,7 +1298,7 @@ Mohon untuk dapat diterbitkan Surat Penawaran Resmi dari PT TEBAS RUMPUT SAPUTRA
                 { q: "Area layanan di mana saja?", a: "Kami melayani seluruh wilayah di DKI Jakarta (Jakarta Selatan, Pusat, Barat, Timur, Utara, Kepulauan Seribu) dan Kota Palembang (18 kecamatan termasuk Ilir Barat, Ilir Timur, Sukarami, Sako, Jakabaring, dan sekitarnya)." },
                 { q: "Apakah layanan tersedia di Palembang?", a: "Ya. PT Tebas Rumput Saputra melayani panggilan potong rumput dan tebang pohon untuk seluruh 18 kecamatan di Kota Palembang dengan standar kualitas dan pengelolaan pusat yang terkoordinasi." },
                 { q: "Apakah peralatan dan mesin sudah disediakan?", a: "Ya, tim kami membawa peralatan lengkap mulai dari mesin potong rumput, gunting tanaman, chainsaw, hingga alat sapu dan pembersih." },
-                { q: "Berapa lama estimasi pengerjaan?", a: "Untuk halaman rumah standar sekitar 50m², pengerjaan umumnya memakan waktu 1–2 jam hingga area bersih dan sisa potongan terkumpul rapi." }
+                { q: "Berapa biaya & estimasi lama pengerjaan?", a: "Tarif dasar mulai Rp1.000/m² dengan minimum charge panggilan Rp250.000 per kunjungan (sudah termasuk mobilitas tim, BBM mesin, dan peralatan). Untuk halaman standar sekitar 50m², pengerjaan memakan waktu 1–2 jam hingga bersih rapi." }
               ].map((faq, i) => (
                 <details key={i} className="group bg-slate-50 border border-slate-200 rounded-xl overflow-hidden">
                   <summary className="flex items-center justify-between p-5 cursor-pointer hover:bg-slate-100/80 transition-colors list-none gap-4">
@@ -1354,12 +1404,13 @@ Mohon untuk dapat diterbitkan Surat Penawaran Resmi dari PT TEBAS RUMPUT SAPUTRA
           <div className="space-y-4">
             <h5 className="font-bold text-sm uppercase tracking-wider text-slate-300">Tautan Cepat</h5>
             <ul className="space-y-2.5 text-slate-400 text-sm">
-              <li><a href="#layanan" className="hover:text-white transition-colors">Layanan</a></li>
-              <li><a href="#kalkulator" className="hover:text-white transition-colors">Estimasi Lahan</a></li>
-              <li><a href="#alur" className="hover:text-white transition-colors">Alur Kerja</a></li>
-              <li><a href="#legalitas" className="hover:text-white transition-colors">Legalitas</a></li>
-              <li><a href="#lokasi" className="hover:text-white transition-colors">Kantor Pusat Jakarta</a></li>
-              <li><a href="#faq" className="hover:text-white transition-colors">FAQ</a></li>
+              <li><a href="#layanan" onClick={(e) => handleNavClick(e, "layanan")} className="hover:text-white transition-colors">Layanan</a></li>
+              <li><a href="#kalkulator" onClick={(e) => handleNavClick(e, "kalkulator")} className="hover:text-white transition-colors">Estimasi Lahan</a></li>
+              <li><a href="#alur" onClick={(e) => handleNavClick(e, "alur")} className="hover:text-white transition-colors">Alur Kerja</a></li>
+              <li><a href="#legalitas" onClick={(e) => handleNavClick(e, "legalitas")} className="hover:text-white transition-colors">Legalitas</a></li>
+              <li><a href="#testimoni" onClick={(e) => handleNavClick(e, "testimoni")} className="hover:text-white transition-colors">Testimoni</a></li>
+              <li><a href="#lokasi" onClick={(e) => handleNavClick(e, "lokasi")} className="hover:text-white transition-colors">Kantor Pusat Jakarta</a></li>
+              <li><a href="#faq" onClick={(e) => handleNavClick(e, "faq")} className="hover:text-white transition-colors">FAQ</a></li>
             </ul>
           </div>
 
@@ -1514,9 +1565,10 @@ Mohon untuk dapat diterbitkan Surat Penawaran Resmi dari PT TEBAS RUMPUT SAPUTRA
                 {activeModal === 'terms' ? (
                   <>
                     <p className="font-bold text-slate-800">Syarat &amp; Ketentuan Layanan PT TEBAS RUMPUT SAPUTRA:</p>
-                    <p>1. Pembayaran uang muka (DP) sebesar 30% sebagai konfirmasi booking jadwal.</p>
-                    <p>2. Pelunasan pembayaran dilakukan setelah klien menyetujui (approve) hasil pekerjaan bahwa seluruh pengerjaan telah sesuai dan rapi.</p>
-                    <p>3. Dokumentasi berupa foto/video hasil pengerjaan sebelum (before) dan sesudah (after) akan diberikan sebagai bukti penyelesaian pekerjaan.</p>
+                    <p>1. Berlaku minimum charge panggilan sebesar Rp250.000 per kunjungan (mencakup operasional transport/BBM, mesin, dan tim lapangan).</p>
+                    <p>2. Pembayaran uang muka (DP) sebesar 30% sebagai konfirmasi booking jadwal.</p>
+                    <p>3. Pelunasan pembayaran dilakukan setelah klien menyetujui (approve) hasil pekerjaan bahwa seluruh pengerjaan telah sesuai dan rapi.</p>
+                    <p>4. Dokumentasi berupa foto/video hasil pengerjaan sebelum (before) dan sesudah (after) akan diberikan sebagai bukti penyelesaian pekerjaan.</p>
                   </>
                 ) : (
                   <>
