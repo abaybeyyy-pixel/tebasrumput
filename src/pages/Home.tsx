@@ -28,7 +28,6 @@ import {
 } from "lucide-react";
 import React, { useState, useEffect } from "react";
 import { JAKARTA_CITIES, INDONESIA_DISTRICTS, INDONESIA_REGIONS, INDONESIA_CITIES } from "../data/regions";
-import { Link } from "react-router-dom";
 
 const JAKARTA_MAPS_URL = "https://maps.app.goo.gl/MmspQ5pNWGJ8cDQR8";
 const JAKARTA_EMBED_URL = "https://maps.google.com/maps?q=-6.2434075,106.9153304&t=&z=17&ie=UTF8&iwloc=&output=embed";
@@ -203,7 +202,6 @@ Mohon untuk dapat diterbitkan Surat Penawaran Resmi dari PT TEBAS RUMPUT SAPUTRA
   });
 
   const [isContactOpen, setIsContactOpen] = useState(false);
-  const [activeRegionTab, setActiveRegionTab] = useState<"jakarta" | "palembang">("jakarta");
   const [selectedJakartaCity, setSelectedJakartaCity] = useState<string>(JAKARTA_CITIES[0]);
 
   const scrollToSection = (sectionId: string) => {
@@ -300,7 +298,6 @@ Mohon untuk dapat diterbitkan Surat Penawaran Resmi dari PT TEBAS RUMPUT SAPUTRA
             <a href="#testimoni" onClick={(e) => handleNavClick(e, "testimoni")} className="text-sm font-semibold text-slate-600 hover:text-primary transition-colors">Testimoni</a>
             <a href="#lokasi" onClick={(e) => handleNavClick(e, "lokasi")} className="text-sm font-semibold text-slate-600 hover:text-primary transition-colors">Lokasi</a>
             <a href="#faq" onClick={(e) => handleNavClick(e, "faq")} className="text-sm font-semibold text-slate-600 hover:text-primary transition-colors">FAQ</a>
-            <Link to="/jasa-potong-rumput-palembang" className="text-sm font-bold text-primary hover:text-primary-dark transition-colors">Palembang</Link>
             <button onClick={() => handleBooking()} className="btn-primary text-sm py-2.5 px-5 flex items-center gap-2 cursor-pointer">
               <MessageCircle className="w-4 h-4" /> Booking
             </button>
@@ -324,7 +321,6 @@ Mohon untuk dapat diterbitkan Surat Penawaran Resmi dari PT TEBAS RUMPUT SAPUTRA
             <a href="#lokasi" onClick={(e) => handleNavClick(e, "lokasi")} className="text-base font-semibold text-slate-800 py-1">Lokasi</a>
             <a href="#artikel" onClick={(e) => handleNavClick(e, "artikel")} className="text-base font-semibold text-slate-800 py-1">Artikel</a>
             <a href="#faq" onClick={(e) => handleNavClick(e, "faq")} className="text-base font-semibold text-slate-800 py-1">FAQ</a>
-            <Link to="/jasa-potong-rumput-palembang" onClick={() => setIsMenuOpen(false)} className="text-base font-bold text-primary py-1">Layanan Kota Palembang</Link>
             <button onClick={() => { setIsMenuOpen(false); handleBooking(); }} className="btn-primary w-full mt-2 py-3 flex items-center justify-center gap-2 text-sm cursor-pointer">
               <MessageCircle className="w-4 h-4" /> Booking Sekarang
             </button>
@@ -392,10 +388,10 @@ Mohon untuk dapat diterbitkan Surat Penawaran Resmi dari PT TEBAS RUMPUT SAPUTRA
                 </div>
                 <div className="p-3 bg-white rounded-xl border border-slate-200/90 shadow-xs">
                   <div className="flex items-center gap-1.5 text-primary font-bold text-xs mb-0.5">
-                    <MapPin className="w-3.5 h-3.5" />
-                    <span>2 Wilayah</span>
+                    <Wallet className="w-3.5 h-3.5" />
+                    <span>Rp250.000</span>
                   </div>
-                  <p className="text-[11px] text-slate-600 font-semibold">Jakarta &amp; Palembang</p>
+                  <p className="text-[11px] text-slate-600 font-semibold">Min. Charge Panggilan</p>
                 </div>
               </div>
             </div>
@@ -599,6 +595,35 @@ Mohon untuk dapat diterbitkan Surat Penawaran Resmi dari PT TEBAS RUMPUT SAPUTRA
               </div>
             ))}
           </div>
+
+          <div className="mt-8 p-5 sm:p-6 rounded-2xl bg-[#f0f7f2] border border-[#cce8d4] flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="flex items-start gap-3.5">
+              <div className="w-10 h-10 rounded-xl bg-primary text-white flex items-center justify-center shrink-0">
+                <Wallet className="w-5 h-5" />
+              </div>
+              <div className="space-y-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h3 className="text-sm sm:text-base font-extrabold text-slate-900">
+                    Minimum Charge Panggilan: Rp250.000 / Kunjungan
+                  </h3>
+                  <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-white text-[#166534] border border-[#cce8d4]">
+                    All-in Transport &amp; Tim
+                  </span>
+                </div>
+                <p className="text-xs text-slate-600 leading-relaxed max-w-2xl">
+                  Berlaku untuk pengerjaan area kecil agar biaya transport/BBM, mesin potong, dan tenaga tim lapangan tetap terpenuhi secara wajar. Untuk lahan lebih luas, tarif dasar dihitung mulai Rp1.000/m².
+                </p>
+              </div>
+            </div>
+            <a
+              href="#kalkulator"
+              onClick={(e) => handleNavClick(e, "kalkulator")}
+              className="btn-primary text-xs px-4 py-2.5 inline-flex items-center justify-center gap-1.5 shrink-0"
+            >
+              <span>Simulasi Tarif</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </a>
+          </div>
         </section>
 
         {/* Calculator Section */}
@@ -643,6 +668,14 @@ Mohon untuk dapat diterbitkan Surat Penawaran Resmi dari PT TEBAS RUMPUT SAPUTRA
                       <span className="absolute right-3.5 top-1/2 -translate-y-1/2 font-bold text-slate-400 text-xs">m</span>
                     </div>
                   </div>
+                  {((parseFloat(calcLength) || 0) * (parseFloat(calcWidth) || 0)) > 0 && (
+                    <div className="mt-2 p-3 rounded-lg bg-[#f0f7f2] border border-[#cce8d4] flex items-center justify-between gap-2 text-xs">
+                      <span className="font-semibold text-slate-700">
+                        Perkiraan Luas: <strong className="text-[#166534]">{((parseFloat(calcLength) || 0) * (parseFloat(calcWidth) || 0)).toLocaleString("id-ID")} m²</strong>
+                      </span>
+                      <span className="text-[11px] font-bold text-primary">Min. Charge Rp250.000</span>
+                    </div>
+                  )}
                 </div>
 
                 <div className="space-y-2.5">
@@ -792,7 +825,7 @@ Mohon untuk dapat diterbitkan Surat Penawaran Resmi dari PT TEBAS RUMPUT SAPUTRA
             <div className="grid md:grid-cols-4 gap-6">
               {[
                 { icon: <MessageCircle />, title: "Pilih Layanan & Booking", desc: "Hubungi kami via WhatsApp atau isi form penjadwalan." },
-                { icon: <Wallet />, title: "Konfirmasi & DP 30%", desc: "Admin mengonfirmasi jadwal dan DP 30% sebagai pengikat waktu." },
+                { icon: <Wallet />, title: "Konfirmasi & DP 30%", desc: "Admin mengonfirmasi jadwal, tarif (min. charge Rp250.000/kunjungan), dan DP 30%." },
                 { icon: <Briefcase />, title: "Pengerjaan di Lokasi", desc: "Tim lapangan datang tepat waktu dengan peralatan lengkap." },
                 { icon: <CheckCircle2 />, title: "Inspeksi & Pelunasan", desc: "Pelunasan dilakukan setelah Anda memeriksa hasil pekerjaan sudah rapi." }
               ].map((step, i) => (
@@ -911,6 +944,8 @@ Mohon untuk dapat diterbitkan Surat Penawaran Resmi dari PT TEBAS RUMPUT SAPUTRA
                   <img 
                     src="/images/sk_pendirian.jpg" 
                     alt="SK Pendirian Badan Hukum PT TEBAS RUMPUT SAPUTRA - Kemenkumham RI AHU-A109844.AH.01.30.Tahun 2026" 
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover"
                   />
                   <div className="absolute bottom-3 right-3 sm:inset-0 sm:bg-black/45 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity flex items-center justify-center text-white gap-1.5 font-bold text-xs sm:text-sm bg-black/65 sm:bg-transparent px-3 py-1.5 sm:p-0 rounded-lg sm:rounded-none">
@@ -959,6 +994,8 @@ Mohon untuk dapat diterbitkan Surat Penawaran Resmi dari PT TEBAS RUMPUT SAPUTRA
                   <img 
                     src="/images/skt.jpg" 
                     alt="Surat Keterangan Terdaftar SKT DJP Kemenkeu RI - PT TEBAS RUMPUT SAPUTRA NPWP 1000000010637321" 
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover"
                   />
                   <div className="absolute bottom-3 right-3 sm:inset-0 sm:bg-black/45 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity flex items-center justify-center text-white gap-1.5 font-bold text-xs sm:text-sm bg-black/65 sm:bg-transparent px-3 py-1.5 sm:p-0 rounded-lg sm:rounded-none">
@@ -1129,13 +1166,6 @@ Mohon untuk dapat diterbitkan Surat Penawaran Resmi dari PT TEBAS RUMPUT SAPUTRA
                   <p className="text-slate-600 text-xs leading-relaxed">
                     Tim lapangan kami siap melayani panggilan langsung ke lokasi di seluruh DKI Jakarta maupun seluruh 18 Kecamatan di Kota Palembang.
                   </p>
-                  <Link
-                    to="/jasa-potong-rumput-palembang"
-                    className="inline-flex items-center gap-1 text-xs font-bold text-primary hover:underline pt-1"
-                  >
-                    <span>Lihat Layanan Jasa Potong Rumput Palembang</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
                 </div>
 
                 {/* Quick Contact & WA Action */}
@@ -1174,38 +1204,27 @@ Mohon untuk dapat diterbitkan Surat Penawaran Resmi dari PT TEBAS RUMPUT SAPUTRA
         {/* SEO Regions Section (Jakarta & Palembang) */}
         <section id="wilayah" className="section-padding bg-slate-50 border-t border-slate-200/80">
           <div className="max-w-7xl mx-auto">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8">
-              <div className="max-w-xl space-y-2">
-                <p className="text-xs font-bold text-primary uppercase tracking-wider">Cakupan Wilayah</p>
-                <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">Melayani Jasa Potong Rumput Jakarta &amp; Palembang</h2>
-                <p className="text-slate-600 text-sm">Pilih wilayah untuk melihat daftar kecamatan. Klik nama kecamatan untuk langsung mengisi formulir booking.</p>
-              </div>
-
-              {/* Region Tabs */}
-              <div className="flex items-center gap-2.5 self-start md:self-auto">
-                <button 
-                  type="button"
-                  onClick={() => setActiveRegionTab("jakarta")} 
-                  className={`region-tab ${activeRegionTab === "jakarta" ? "active" : ""}`}
-                >
-                  <MapPin className="w-4 h-4" />
-                  <span>DKI Jakarta</span>
-                </button>
-                <button 
-                  type="button"
-                  onClick={() => setActiveRegionTab("palembang")} 
-                  className={`region-tab ${activeRegionTab === "palembang" ? "active" : ""}`}
-                >
-                  <MapPin className="w-4 h-4" />
-                  <span>Palembang</span>
-                </button>
-              </div>
+            <div className="max-w-2xl mb-8 space-y-2">
+              <p className="text-xs font-bold text-primary uppercase tracking-wider">Cakupan Wilayah</p>
+              <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">Melayani Jasa Potong Rumput Jakarta &amp; Palembang</h2>
+              <p className="text-slate-600 text-sm">Klik nama kecamatan di DKI Jakarta atau Kota Palembang untuk langsung mengisi formulir pemesanan.</p>
             </div>
-            
-            {activeRegionTab === "jakarta" ? (
-              <div key="jakarta" className="space-y-4 animate-smooth-in">
+
+            <div className="grid lg:grid-cols-2 gap-6 items-start">
+              {/* Card 1: DKI Jakarta */}
+              <div className="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+                <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                  <div>
+                    <h3 className="text-base sm:text-lg font-extrabold text-slate-900">DKI Jakarta</h3>
+                    <p className="text-xs text-slate-500 mt-0.5">6 Wilayah Kota/Kabupaten Administrasi</p>
+                  </div>
+                  <span className="text-[11px] font-semibold text-primary bg-[#e6f4ea] px-3 py-1 rounded-md shrink-0">
+                    Jakarta
+                  </span>
+                </div>
+
                 {/* City Selector Pills */}
-                <div className="flex items-center gap-2 overflow-x-auto hide-scrollbar pb-1 sm:flex-wrap">
+                <div className="flex items-center gap-1.5 overflow-x-auto hide-scrollbar pb-1 sm:flex-wrap">
                   {JAKARTA_CITIES.map((city) => {
                     const isSelected = selectedJakartaCity === city;
                     const count = INDONESIA_DISTRICTS[city]?.length || 0;
@@ -1214,14 +1233,14 @@ Mohon untuk dapat diterbitkan Surat Penawaran Resmi dari PT TEBAS RUMPUT SAPUTRA
                         key={city}
                         type="button"
                         onClick={() => setSelectedJakartaCity(city)}
-                        className={`shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer border flex items-center gap-2 ${
+                        className={`shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer border flex items-center gap-1.5 ${
                           isSelected
-                            ? "bg-slate-900 text-white border-slate-900 shadow-xs"
-                            : "bg-white text-slate-600 border-slate-200 hover:border-slate-300 hover:text-slate-900"
+                            ? "bg-slate-900 text-white border-slate-900"
+                            : "bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300 hover:text-slate-900"
                         }`}
                       >
                         <span>{city}</span>
-                        <span className={`text-[10px] px-1.5 py-0.5 rounded-md ${isSelected ? "bg-white/15 text-white" : "bg-slate-100 text-slate-500"}`}>
+                        <span className={`text-[10px] px-1.5 py-0.5 rounded ${isSelected ? "bg-white/15 text-white" : "bg-white text-slate-500"}`}>
                           {count}
                         </span>
                       </button>
@@ -1229,45 +1248,31 @@ Mohon untuk dapat diterbitkan Surat Penawaran Resmi dari PT TEBAS RUMPUT SAPUTRA
                   })}
                 </div>
 
-                {/* Single Airy District Card */}
-                <div key={selectedJakartaCity} className="bg-white p-5 sm:p-7 rounded-2xl border border-slate-200 shadow-xs animate-smooth-in">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
-                    <div>
-                      <h4 className="text-base sm:text-lg font-extrabold text-slate-900">{selectedJakartaCity}</h4>
-                      <p className="text-xs text-slate-500 mt-0.5">
-                        Melayani jasa potong rumput &amp; tebang pohon di {INDONESIA_DISTRICTS[selectedJakartaCity]?.length || 0} kecamatan
-                      </p>
-                    </div>
-                    <span className="text-[11px] font-semibold text-primary bg-[#e6f4ea] px-3 py-1 rounded-md self-start sm:self-auto">
-                      DKI Jakarta
-                    </span>
-                  </div>
-
-                  <div className="flex flex-wrap gap-2">
-                    {INDONESIA_DISTRICTS[selectedJakartaCity]?.map((district: string) => (
-                      <button
-                        key={district}
-                        type="button"
-                        onClick={() => handleSelectArea("DKI Jakarta", selectedJakartaCity, district)}
-                        className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-50 hover:bg-[#e6f4ea] text-slate-700 hover:text-[#166534] border border-slate-200/90 hover:border-[#cce8d4] text-xs font-semibold transition-colors cursor-pointer"
-                      >
-                        <MapPin className="w-3 h-3 text-primary shrink-0" />
-                        <span>{district}</span>
-                      </button>
-                    ))}
-                  </div>
+                <div key={selectedJakartaCity} className="flex flex-wrap gap-2 animate-smooth-in">
+                  {INDONESIA_DISTRICTS[selectedJakartaCity]?.map((district: string) => (
+                    <button
+                      key={district}
+                      type="button"
+                      onClick={() => handleSelectArea("DKI Jakarta", selectedJakartaCity, district)}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-50 hover:bg-[#e6f4ea] text-slate-700 hover:text-[#166534] border border-slate-200/90 hover:border-[#cce8d4] text-xs font-semibold transition-colors cursor-pointer"
+                    >
+                      <MapPin className="w-3 h-3 text-primary shrink-0" />
+                      <span>{district}</span>
+                    </button>
+                  ))}
                 </div>
               </div>
-            ) : (
-              <div key="palembang" className="bg-white p-5 sm:p-7 rounded-2xl border border-slate-200 shadow-xs animate-smooth-in">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
+
+              {/* Card 2: Kota Palembang (Always Visible) */}
+              <div className="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+                <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
                   <div>
-                    <h4 className="text-base sm:text-lg font-extrabold text-slate-900">Kota Palembang</h4>
+                    <h3 className="text-base sm:text-lg font-extrabold text-slate-900">Kota Palembang</h3>
                     <p className="text-xs text-slate-500 mt-0.5">
-                      Melayani jasa potong rumput &amp; tebang pohon di {INDONESIA_DISTRICTS["Palembang"]?.length || 0} kecamatan se-Kota Palembang
+                      Melayani seluruh {INDONESIA_DISTRICTS["Palembang"]?.length || 0} kecamatan di Palembang
                     </p>
                   </div>
-                  <span className="text-[11px] font-semibold text-primary bg-[#e6f4ea] px-3 py-1 rounded-md self-start sm:self-auto">
+                  <span className="text-[11px] font-semibold text-primary bg-[#e6f4ea] px-3 py-1 rounded-md shrink-0">
                     Sumatera Selatan
                   </span>
                 </div>
@@ -1278,7 +1283,7 @@ Mohon untuk dapat diterbitkan Surat Penawaran Resmi dari PT TEBAS RUMPUT SAPUTRA
                       key={district}
                       type="button"
                       onClick={() => handleSelectArea("Sumatera Selatan", "Palembang", district)}
-                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-50 hover:bg-[#e6f4ea] text-slate-700 hover:text-[#166534] border border-slate-200/90 hover:border-[#cce8d4] text-xs font-semibold transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-50 hover:bg-[#e6f4ea] text-slate-700 hover:text-[#166534] border border-slate-200/90 hover:border-[#cce8d4] text-xs font-semibold transition-colors cursor-pointer"
                     >
                       <MapPin className="w-3 h-3 text-primary shrink-0" />
                       <span>{district}</span>
@@ -1286,20 +1291,11 @@ Mohon untuk dapat diterbitkan Surat Penawaran Resmi dari PT TEBAS RUMPUT SAPUTRA
                   ))}
                 </div>
               </div>
-            )}
-
-            <div className="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-4 border-t border-slate-200/80">
-              <p className="text-xs text-slate-500 leading-relaxed max-w-4xl">
-                <strong>Area Jangkauan Lengkap:</strong> Layanan panggilan jasa potong rumput dan tebang pohon mencakup Jakarta Selatan, Jakarta Pusat, Jakarta Barat, Jakarta Timur, Jakarta Utara, Kepulauan Seribu, serta 18 kecamatan di Kota Palembang (Ilir Barat I &amp; II, Ilir Timur I–III, Sukarami, Sako, Kemuning, Kalidoni, Bukit Kecil, Gandus, Kertapati, Plaju, Seberang Ulu I &amp; II, Alang-Alang Lebar, Sematang Borang, dan Jakabaring).
-              </p>
-              <Link
-                to="/jasa-potong-rumput-palembang"
-                className="shrink-0 inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:underline"
-              >
-                <span>Halaman Khusus Palembang</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
             </div>
+
+            <p className="mt-5 text-xs text-slate-500 leading-relaxed">
+              <strong>Area Jangkauan Lengkap:</strong> Layanan panggilan jasa potong rumput dan tebang pohon mencakup Jakarta Selatan, Jakarta Pusat, Jakarta Barat, Jakarta Timur, Jakarta Utara, Kepulauan Seribu, serta 18 kecamatan di Kota Palembang (Ilir Barat I &amp; II, Ilir Timur I–III, Sukarami, Sako, Kemuning, Kalidoni, Bukit Kecil, Gandus, Kertapati, Plaju, Seberang Ulu I &amp; II, Alang-Alang Lebar, Sematang Borang, dan Jakabaring).
+            </p>
           </div>
         </section>
 
@@ -1429,7 +1425,7 @@ Mohon untuk dapat diterbitkan Surat Penawaran Resmi dari PT TEBAS RUMPUT SAPUTRA
               <li><a href="#legalitas" onClick={(e) => handleNavClick(e, "legalitas")} className="hover:text-white transition-colors">Legalitas</a></li>
               <li><a href="#testimoni" onClick={(e) => handleNavClick(e, "testimoni")} className="hover:text-white transition-colors">Testimoni</a></li>
               <li><a href="#lokasi" onClick={(e) => handleNavClick(e, "lokasi")} className="hover:text-white transition-colors">Kantor Pusat Jakarta</a></li>
-              <li><Link to="/jasa-potong-rumput-palembang" className="text-emerald-300 hover:text-white transition-colors font-semibold">Jasa Potong Rumput Palembang</Link></li>
+              <li><a href="#wilayah" onClick={(e) => handleNavClick(e, "wilayah")} className="hover:text-white transition-colors">Cakupan Jakarta &amp; Palembang</a></li>
               <li><a href="#faq" onClick={(e) => handleNavClick(e, "faq")} className="hover:text-white transition-colors">FAQ</a></li>
             </ul>
           </div>
