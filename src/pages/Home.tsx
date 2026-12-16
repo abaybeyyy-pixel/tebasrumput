@@ -30,6 +30,7 @@ import React, { useState, useEffect } from "react";
 import { JAKARTA_CITIES, INDONESIA_DISTRICTS, INDONESIA_REGIONS, INDONESIA_CITIES } from "../data/regions";
 
 const JAKARTA_MAPS_URL = "https://maps.app.goo.gl/MmspQ5pNWGJ8cDQR8";
+const PALEMBANG_MAPS_URL = "https://maps.app.goo.gl/wAi9yBwn2bsiaro17";
 const JAKARTA_EMBED_URL = "https://maps.google.com/maps?q=-6.2434075,106.9153304&t=&z=17&ie=UTF8&iwloc=&output=embed";
 const WA_LINK = "https://wa.me/6289502470657";
 
@@ -255,9 +256,9 @@ Mohon untuk dapat diterbitkan Surat Penawaran Resmi dari PT TEBAS RUMPUT SAPUTRA
   return (
     <div className="min-h-screen font-sans bg-white text-slate-900 selection:bg-primary/15 selection:text-primary overflow-x-clip">
       <Helmet>
-        <title>Jasa Potong Rumput &amp; Tebang Pohon Jakarta &amp; Palembang Terdekat — PT Tebas Rumput Saputra</title>
-        <meta name="description" content="Jasa potong rumput panggilan terdekat &amp; tebang pohon profesional di DKI Jakarta &amp; Kota Palembang mulai Rp1.000/m². Garansi bersih tuntas, peralatan modern &amp; berbadan hukum resmi PT TEBAS RUMPUT SAPUTRA." />
-        <meta name="keywords" content="jasa potong rumput jakarta, tebang pohon jakarta, tukang potong rumput terdekat, potong rumput panggilan jakarta, jasa tebang pohon jakarta, harga potong rumput per meter, potong rumput jakarta selatan, potong rumput jakarta barat, potong rumput jakarta timur, potong rumput jakarta pusat, potong rumput jakarta utara, jasa potong rumput palembang, tebang pohon palembang, potong rumput panggilan palembang, potong rumput ilir barat, potong rumput sukarami, potong rumput alang-alang lebar, potong rumput sako, tebas rumput saputra, tebasrumput.com" />
+        <title>Jasa Potong Rumput Jakarta &amp; Palembang Terdekat | Tebang Pohon — Tebasrumput.com</title>
+        <meta name="description" content="Jasa potong rumput Jakarta &amp; Palembang panggilan terdekat, tebang pohon, dan babat semak lahan kosong mulai Rp1.000/m² (min. Rp250.000). Garansi bersih tuntas PT Tebas Rumput Saputra." />
+        <meta name="keywords" content="jasa potong rumput jakarta, jasa potong rumput jkt, tukang potong rumput jakarta, potong rumput panggilan jakarta, jasa tebang pohon jakarta, pangkas pohon jakarta, bersih lahan kosong jakarta, babat alang-alang jakarta, potong rumput jakarta selatan, potong rumput jakarta barat, potong rumput jakarta timur, potong rumput jakarta pusat, potong rumput jakarta utara, jasa potong rumput palembang, tukang potong rumput palembang, potong rumput panggilan palembang, jasa tebang pohon palembang, pangkas pohon palembang, pembersihan lahan palembang, babat semak palembang, potong rumput ilir barat, potong rumput ilir timur, potong rumput sukarami, potong rumput alang-alang lebar, potong rumput sako, potong rumput jakabaring, potong rumput plaju, jasa potong rumput terdekat, harga potong rumput per meter, tebas rumput saputra, tebasrumput.com" />
         <link rel="canonical" href="https://tebasrumput.com/" />
         
         {/* Open Graph Tags */}
@@ -352,7 +353,7 @@ Mohon untuk dapat diterbitkan Surat Penawaran Resmi dari PT TEBAS RUMPUT SAPUTRA
               </h1>
               
               <p className="text-slate-600 text-sm sm:text-base md:text-lg leading-relaxed max-w-xl">
-                Layanan panggilan profesional untuk rumah tinggal, perkantoran, instansi, dan pembersihan lahan kosong. Dikerjakan tim berpengalaman dengan mesin modern—bersih tuntas hingga pengangkutan sisa potongan.
+                Tukang potong rumput panggilan terdekat untuk rumah tinggal, taman, perkantoran, serta babat semak ilalang &amp; tebang pohon di Jakarta dan Palembang. Dikerjakan tim berpengalaman dengan mesin modern—bersih tuntas hingga pengangkutan sisa potongan.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto pt-1">
@@ -1168,12 +1169,23 @@ Mohon untuk dapat diterbitkan Surat Penawaran Resmi dari PT TEBAS RUMPUT SAPUTRA
                 </div>
 
                 <div className="p-5 rounded-2xl border border-slate-200 bg-slate-50 shadow-xs space-y-2">
-                  <span className="text-[11px] font-bold px-2.5 py-1 rounded-md bg-white border border-slate-200 text-slate-700 inline-block">
-                    Layanan Panggilan Lapangan
-                  </span>
-                  <h4 className="text-sm font-bold text-slate-900 pt-1">Area Layanan Jakarta &amp; Palembang</h4>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[11px] font-bold px-2.5 py-1 rounded-md bg-white border border-slate-200 text-slate-700 inline-block">
+                      Google Bisnis Palembang
+                    </span>
+                    <a
+                      href={PALEMBANG_MAPS_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs text-primary hover:underline font-bold inline-flex items-center gap-1"
+                    >
+                      <span>Buka Profil Maps</span>
+                      <ArrowRight className="w-3 h-3" />
+                    </a>
+                  </div>
+                  <h4 className="text-sm font-bold text-slate-900 pt-1">Layanan Panggilan Kota Palembang</h4>
                   <p className="text-slate-600 text-xs leading-relaxed">
-                    Tim lapangan kami siap melayani panggilan langsung ke lokasi di seluruh DKI Jakarta maupun seluruh 18 Kecamatan di Kota Palembang.
+                    Selain area DKI Jakarta, layanan panggilan kami terdaftar resmi di Google Bisnis untuk menjangkau seluruh 18 Kecamatan di Kota Palembang.
                   </p>
                 </div>
 
@@ -1281,9 +1293,15 @@ Mohon untuk dapat diterbitkan Surat Penawaran Resmi dari PT TEBAS RUMPUT SAPUTRA
                       Melayani seluruh {INDONESIA_DISTRICTS["Palembang"]?.length || 0} kecamatan di Palembang
                     </p>
                   </div>
-                  <span className="text-[11px] font-semibold text-primary bg-[#e6f4ea] px-2.5 sm:px-3 py-1 rounded-md shrink-0">
-                    Sumatera Selatan
-                  </span>
+                  <a
+                    href={PALEMBANG_MAPS_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[11px] font-bold text-primary bg-[#e6f4ea] hover:bg-[#dcefe2] px-2.5 sm:px-3 py-1 rounded-md shrink-0 inline-flex items-center gap-1 transition-colors"
+                  >
+                    <span>Google Bisnis</span>
+                    <ArrowRight className="w-3 h-3" />
+                  </a>
                 </div>
 
                 <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-1.5 sm:gap-2">
@@ -1322,7 +1340,7 @@ Mohon untuk dapat diterbitkan Surat Penawaran Resmi dari PT TEBAS RUMPUT SAPUTRA
                 { q: "Area layanan di mana saja?", a: "Kami melayani seluruh wilayah di DKI Jakarta (Jakarta Selatan, Pusat, Barat, Timur, Utara, Kepulauan Seribu) dan Kota Palembang (18 kecamatan termasuk Ilir Barat, Ilir Timur, Sukarami, Sako, Jakabaring, dan sekitarnya)." },
                 { q: "Apakah layanan tersedia di Palembang?", a: "Ya. PT Tebas Rumput Saputra melayani panggilan potong rumput dan tebang pohon untuk seluruh 18 kecamatan di Kota Palembang dengan standar kualitas dan pengelolaan pusat yang terkoordinasi." },
                 { q: "Apakah peralatan dan mesin sudah disediakan?", a: "Ya, tim kami membawa peralatan lengkap mulai dari mesin potong rumput, gunting tanaman, chainsaw, hingga alat sapu dan pembersih." },
-                { q: "Berapa biaya & estimasi lama pengerjaan?", a: "Tarif dasar mulai Rp1.000/m² dengan minimum charge panggilan Rp250.000 per kunjungan (sudah termasuk mobilitas tim, BBM mesin, dan peralatan). Untuk halaman standar sekitar 50m², pengerjaan memakan waktu 1–2 jam hingga bersih rapi." }
+                { q: "Berapa harga jasa potong rumput per meter di Jakarta & Palembang?", a: "Tarif jasa potong rumput Jakarta dan Palembang mulai Rp1.000/m² sesuai ketebalan rumput, dengan minimum charge panggilan Rp250.000 per kunjungan (sudah termasuk mobilitas tim, BBM mesin, dan peralatan). Untuk halaman standar sekitar 50m², pengerjaan memakan waktu 1–2 jam hingga bersih rapi." }
               ].map((faq, i) => (
                 <details key={i} className="group bg-slate-50 border border-slate-200 rounded-xl overflow-hidden">
                   <summary className="flex items-center justify-between p-5 cursor-pointer hover:bg-slate-100/80 transition-colors list-none gap-4">
@@ -1460,7 +1478,10 @@ Mohon untuk dapat diterbitkan Surat Penawaran Resmi dari PT TEBAS RUMPUT SAPUTRA
               </li>
               <li className="flex items-start gap-2.5">
                 <CheckCircle2 className="w-4 h-4 text-emerald-300 shrink-0 mt-0.5" />
-                <span><strong className="text-white">Layanan Panggilan:</strong> Seluruh DKI Jakarta &amp; Kota Palembang</span>
+                <span>
+                  <strong className="text-white">Layanan Panggilan:</strong> Seluruh DKI Jakarta &amp; Kota Palembang{" "}
+                  (<a href={PALEMBANG_MAPS_URL} target="_blank" rel="noopener noreferrer" className="text-emerald-300 hover:underline">Google Bisnis Palembang</a>)
+                </span>
               </li>
               <li className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-emerald-300 shrink-0" />
