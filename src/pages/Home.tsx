@@ -28,6 +28,7 @@ import {
 } from "lucide-react";
 import React, { useState, useEffect } from "react";
 import { JAKARTA_CITIES, INDONESIA_DISTRICTS, INDONESIA_REGIONS, INDONESIA_CITIES } from "../data/regions";
+import { Link } from "react-router-dom";
 
 const JAKARTA_MAPS_URL = "https://maps.app.goo.gl/MmspQ5pNWGJ8cDQR8";
 const JAKARTA_EMBED_URL = "https://maps.google.com/maps?q=-6.2434075,106.9153304&t=&z=17&ie=UTF8&iwloc=&output=embed";
@@ -299,6 +300,7 @@ Mohon untuk dapat diterbitkan Surat Penawaran Resmi dari PT TEBAS RUMPUT SAPUTRA
             <a href="#testimoni" onClick={(e) => handleNavClick(e, "testimoni")} className="text-sm font-semibold text-slate-600 hover:text-primary transition-colors">Testimoni</a>
             <a href="#lokasi" onClick={(e) => handleNavClick(e, "lokasi")} className="text-sm font-semibold text-slate-600 hover:text-primary transition-colors">Lokasi</a>
             <a href="#faq" onClick={(e) => handleNavClick(e, "faq")} className="text-sm font-semibold text-slate-600 hover:text-primary transition-colors">FAQ</a>
+            <Link to="/jasa-potong-rumput-palembang" className="text-sm font-bold text-primary hover:text-primary-dark transition-colors">Palembang</Link>
             <button onClick={() => handleBooking()} className="btn-primary text-sm py-2.5 px-5 flex items-center gap-2 cursor-pointer">
               <MessageCircle className="w-4 h-4" /> Booking
             </button>
@@ -322,6 +324,7 @@ Mohon untuk dapat diterbitkan Surat Penawaran Resmi dari PT TEBAS RUMPUT SAPUTRA
             <a href="#lokasi" onClick={(e) => handleNavClick(e, "lokasi")} className="text-base font-semibold text-slate-800 py-1">Lokasi</a>
             <a href="#artikel" onClick={(e) => handleNavClick(e, "artikel")} className="text-base font-semibold text-slate-800 py-1">Artikel</a>
             <a href="#faq" onClick={(e) => handleNavClick(e, "faq")} className="text-base font-semibold text-slate-800 py-1">FAQ</a>
+            <Link to="/jasa-potong-rumput-palembang" onClick={() => setIsMenuOpen(false)} className="text-base font-bold text-primary py-1">Layanan Kota Palembang</Link>
             <button onClick={() => { setIsMenuOpen(false); handleBooking(); }} className="btn-primary w-full mt-2 py-3 flex items-center justify-center gap-2 text-sm cursor-pointer">
               <MessageCircle className="w-4 h-4" /> Booking Sekarang
             </button>
@@ -1126,6 +1129,13 @@ Mohon untuk dapat diterbitkan Surat Penawaran Resmi dari PT TEBAS RUMPUT SAPUTRA
                   <p className="text-slate-600 text-xs leading-relaxed">
                     Tim lapangan kami siap melayani panggilan langsung ke lokasi di seluruh DKI Jakarta maupun seluruh 18 Kecamatan di Kota Palembang.
                   </p>
+                  <Link
+                    to="/jasa-potong-rumput-palembang"
+                    className="inline-flex items-center gap-1 text-xs font-bold text-primary hover:underline pt-1"
+                  >
+                    <span>Lihat Layanan Jasa Potong Rumput Palembang</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
                 </div>
 
                 {/* Quick Contact & WA Action */}
@@ -1278,9 +1288,18 @@ Mohon untuk dapat diterbitkan Surat Penawaran Resmi dari PT TEBAS RUMPUT SAPUTRA
               </div>
             )}
 
-            <p className="mt-5 text-xs text-slate-500 leading-relaxed">
-              <strong>Area Jangkauan Lengkap:</strong> Layanan panggilan jasa potong rumput dan tebang pohon mencakup Jakarta Selatan, Jakarta Pusat, Jakarta Barat, Jakarta Timur, Jakarta Utara, Kepulauan Seribu, serta 18 kecamatan di Kota Palembang (Ilir Barat I &amp; II, Ilir Timur I–III, Sukarami, Sako, Kemuning, Kalidoni, Bukit Kecil, Gandus, Kertapati, Plaju, Seberang Ulu I &amp; II, Alang-Alang Lebar, Sematang Borang, dan Jakabaring).
-            </p>
+            <div className="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-4 border-t border-slate-200/80">
+              <p className="text-xs text-slate-500 leading-relaxed max-w-4xl">
+                <strong>Area Jangkauan Lengkap:</strong> Layanan panggilan jasa potong rumput dan tebang pohon mencakup Jakarta Selatan, Jakarta Pusat, Jakarta Barat, Jakarta Timur, Jakarta Utara, Kepulauan Seribu, serta 18 kecamatan di Kota Palembang (Ilir Barat I &amp; II, Ilir Timur I–III, Sukarami, Sako, Kemuning, Kalidoni, Bukit Kecil, Gandus, Kertapati, Plaju, Seberang Ulu I &amp; II, Alang-Alang Lebar, Sematang Borang, dan Jakabaring).
+              </p>
+              <Link
+                to="/jasa-potong-rumput-palembang"
+                className="shrink-0 inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:underline"
+              >
+                <span>Halaman Khusus Palembang</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
           </div>
         </section>
 
@@ -1410,6 +1429,7 @@ Mohon untuk dapat diterbitkan Surat Penawaran Resmi dari PT TEBAS RUMPUT SAPUTRA
               <li><a href="#legalitas" onClick={(e) => handleNavClick(e, "legalitas")} className="hover:text-white transition-colors">Legalitas</a></li>
               <li><a href="#testimoni" onClick={(e) => handleNavClick(e, "testimoni")} className="hover:text-white transition-colors">Testimoni</a></li>
               <li><a href="#lokasi" onClick={(e) => handleNavClick(e, "lokasi")} className="hover:text-white transition-colors">Kantor Pusat Jakarta</a></li>
+              <li><Link to="/jasa-potong-rumput-palembang" className="text-emerald-300 hover:text-white transition-colors font-semibold">Jasa Potong Rumput Palembang</Link></li>
               <li><a href="#faq" onClick={(e) => handleNavClick(e, "faq")} className="hover:text-white transition-colors">FAQ</a></li>
             </ul>
           </div>
