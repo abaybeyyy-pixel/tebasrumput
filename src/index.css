@@ -69,11 +69,6 @@ body {
 }
 
 /* Subtle, clean surface patterns */
-.bg-grid-subtle {
-  background-image: radial-gradient(rgba(15, 23, 42, 0.05) 1px, transparent 1px);
-  background-size: 20px 20px;
-}
-
 .hero-surface {
   background: linear-gradient(180deg, #f2f9f4 0%, #ffffff 100%);
 }
@@ -156,68 +151,6 @@ body {
 .card-clean:hover {
   border-color: #cbd5e1;
   box-shadow: 0 10px 24px -6px rgba(15, 23, 42, 0.08);
-}
-
-/* Region tab buttons */
-.region-tab {
-  padding: 0.65rem 1.35rem;
-  border-radius: 0.75rem;
-  font-size: 0.875rem;
-  font-weight: 700;
-  transition: all 0.2s ease;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.region-tab.active {
-  background-color: #15803d;
-  color: #ffffff;
-  box-shadow: 0 2px 8px rgba(21, 128, 61, 0.2);
-}
-
-.region-tab:not(.active) {
-  background-color: #ffffff;
-  color: #475569;
-  border: 1px solid #e2e8f0;
-}
-
-.region-tab:not(.active):hover {
-  background-color: #f8fafc;
-  color: #0f172a;
-  border-color: #cbd5e1;
-}
-
-/* Region tab buttons */
-.region-tab-btn {
-  padding: 0.75rem 1.5rem;
-  border-radius: 0.75rem;
-  font-size: 0.875rem;
-  font-weight: 700;
-  transition: all 0.2s ease;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.region-tab-btn.active {
-  background-color: #0f172a;
-  color: #ffffff;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
-}
-
-.region-tab-btn:not(.active) {
-  background-color: #f8fafc;
-  color: #64748b;
-  border: 1px solid #e2e8f0;
-}
-
-.region-tab-btn:not(.active):hover {
-  background-color: #ffffff;
-  color: #0f172a;
-  border-color: #cbd5e1;
 }
 
 .hide-scrollbar::-webkit-scrollbar {
